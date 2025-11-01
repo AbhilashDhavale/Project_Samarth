@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Project Samarth</title>
+  <style>
+    body { font-family: Arial; background: #f4f4f4; padding: 20px; }
+    h2 { color: #2e7d32; }
+    #query { width: 60%; padding: 10px; }
+    button { padding: 10px 20px; background: #2e7d32; color: white; border: none; }
+    pre { background: #fff; padding: 15px; border-radius: 5px; }
+  </style>
+</head>
+<body>
+  <h2>🌾 Project Samarth – Ask about Agriculture & Climate</h2>
+  <input id="query" placeholder="e.g., Compare rainfall in Maharashtra and Gujarat and top crops" />
+  <button onclick="ask()">Ask</button>
+  <pre id="response"></pre>
+
+  <script>
+    async function ask() {
+      const query = document.getElementById("query").value;
+      const res = await fetch("/ask", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ query })
+      });
+      const data = await res.json();
+      document.getElementById("response").innerText = JSON.stringify(data, null, 2);
+    }
+  </script>
+</body>
+</html>
